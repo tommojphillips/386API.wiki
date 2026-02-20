@@ -3,13 +3,69 @@ Welcome to the 386API wiki!
 This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/1805)
 
 # 386API
-* [[Creating Command|Example-Use#how-to-create-command]]
-* [[Creating Diskette|Example-Use#how-to-create-diskette]]
-* [[Example code|Example-Use#code-example]]
+* [Command](#command)
+    * [Check Modem Connection](#check-modem-connection)
+    * [Check Modem Cord](#check-modem-cord)
+    * [Check Phone Bill](#check-phone-bill)
+    * [Check Args](#check-args)
+* [Diskette](#diskette)
+    * [Diskette Texture](#diskette-texture)
+* [Example code](#code-example)
 
-### How to create command
+### Command
+```cs
+public static Command Create(string exe, Func<bool> enter, Func<bool> update)
+```
+This function creates a new command
+| Variable               | Definition                                            |
+| ---------------------- | ----------------------------------------------------- |
+| **exe**                | The exe name                                          |
+| **enter**              | The on enter function                                 |
+| **update**             | The on update function                                |
 
-### How to create diskette
+### Check Modem Connection
+```cs
+public static bool ModemConnected { get; }
+```
+This property allows the modder to check the modem connection. (modem cord connected and phone bill paid)
+
+### Check Modem Cord
+```cs
+public static bool ModemCord  { get; }
+```
+This property allows the modder to check the modem cord is connected to the landline outlet.
+
+### Check Phone Bill
+```cs
+public static bool PhoneBillPaid { get; }
+```
+This property allows the modder to check if the phone bill is paid. (not cut off)
+
+### Check Args
+```cs
+public static string Args { get; }
+```
+This property allows the modder to access the arguments passed to the program when its started.
+
+### Diskette
+```cs
+public static Diskette Create(string exe, Vector3 defaultPosition = default, Vector3 defaultEulerAngles = default)
+```
+This function creates a new diskette
+| Variable               | Definition                                            |
+| ---------------------- | ----------------------------------------------------- |
+| **exe**                | The exe name                                          |
+| **defaultPosition**    | The default spawn position (if there is no save data) |
+| **defaultEulerAngles** | The default spawn rotation (if there is no save data) |
+
+### Diskette texture
+```cs
+public void SetTexture(Texture2D texture)
+```
+This function creates a new diskette
+| Variable               | Definition                                            |
+| ---------------------- | ----------------------------------------------------- |
+| **texture**            | The texture                                           |
 
 ### Code example
 ```cs
