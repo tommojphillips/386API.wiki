@@ -62,10 +62,12 @@ This function creates a new diskette
 ```cs
 public void SetTexture(Texture2D texture)
 ```
-This function creates a new diskette
+This function sets the diskette texture (128x128)
 | Variable               | Definition                                            |
 | ---------------------- | ----------------------------------------------------- |
 | **texture**            | The texture                                           |
+
+See template texture: [Diskette Template Texture](https://github.com/tommojphillips/386API/blob/master/Resources/FLOPPY_BLANK.png)
 
 ### Code example
 ```cs
