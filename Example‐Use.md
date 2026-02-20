@@ -6,7 +6,7 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
 * [Command](#command)
 * [Diskette](#diskette)
     * [Diskette Texture](#diskette-texture)
-* [386](#386)
+* [I386 PC](#i386-pc)
     * [Check Modem Connection](#check-modem-connection)
     * [Check Modem Cord](#check-modem-cord)
     * [Check Phone Bill](#check-phone-bill)
@@ -17,7 +17,7 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
 ```cs
 public static Command Create(string exe, Func<bool> enter, Func<bool> update)
 ```
-This function creates a new command
+Creates a new command
 | Variable               | Definition                                            |
 | ---------------------- | ----------------------------------------------------- |
 | **exe**                | The exe name                                          |
@@ -28,7 +28,7 @@ This function creates a new command
 ```cs
 public static Diskette Create(string exe, Vector3 defaultPosition = default, Vector3 defaultEulerAngles = default)
 ```
-This function creates a new diskette
+Creates a new diskette
 | Variable               | Definition                                            |
 | ---------------------- | ----------------------------------------------------- |
 | **exe**                | The exe name                                          |
@@ -39,14 +39,14 @@ This function creates a new diskette
 ```cs
 public void SetTexture(Texture2D texture)
 ```
-This function sets the diskette texture (128x128)
+Sets the diskette texture (128x128)
 | Variable               | Definition                                            |
 | ---------------------- | ----------------------------------------------------- |
 | **texture**            | The texture                                           |
 
 See template texture: [Diskette Template Texture](https://github.com/tommojphillips/386API/blob/master/Resources/FLOPPY_BLANK.png)
 
-### 386
+### I386 PC
 ```cs
 public class I386
 ```
@@ -56,26 +56,31 @@ Accessing below properties are through static instance of I386 class
 ```cs
 public static bool ModemConnected { get; }
 ```
-This property allows the modder to check the modem connection. (modem cord connected and phone bill paid)
+Check the modem connection. (modem cord connected and phone bill paid)
 
 ### Check Modem Cord
 ```cs
 public static bool ModemCord  { get; }
 ```
-This property allows the modder to check the modem cord is connected to the landline outlet.
+Check the modem cord is connected to the landline outlet.
 
 ### Check Phone Bill
 ```cs
 public static bool PhoneBillPaid { get; }
 ```
-This property allows the modder to check if the phone bill is paid. (not cut off)
+Check if the phone bill is paid. (not cut off)
 
 ### Check Args
 ```cs
 public static string Args { get; }
 ```
-This property allows the modder to access the arguments passed to the program when its started.
+The arguments passed to the program when its started.
 
+### Baud
+```cs
+public static float Baud { get; set; }
+```
+The baud rate
 
 ### Code example
 ```cs
