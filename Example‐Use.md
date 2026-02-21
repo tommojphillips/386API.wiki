@@ -156,7 +156,12 @@ I386.POS_ClearScreen();
 ```cs
 public static char POS_GetChar()
 ```
-Get char from console
+Get char from console.
+Returns the character that has been entered. 
+if no character is entered, returns '\0'
+if backspace is entered, returns '\b'
+if enter (return) is entered, returns '\n'
+if tab is entered, returns '\t'
 
 Usage:
 ```cs
@@ -168,6 +173,8 @@ char c = I386.POS_GetChar();
 public static KeyCode POS_GetKeyCode()
 ```
 Get keycode from console
+Returns the KeyCode that has been entered.
+if no keycode is entered, returns KeyCode.None
 
 Usage:
 ```cs
