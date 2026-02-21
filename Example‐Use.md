@@ -177,7 +177,7 @@ void Load() {
 
 bool command_enter() {
    // command enter code
-   I386.POS_WriteNewLine("example command");
+   I386API.I386.POS_WriteNewLine("example command");
 
    // return true to exit command
    // return false to continue command
@@ -187,10 +187,10 @@ bool command_enter() {
 bool command_update() {
    // command update code; Called every update when command is used.
 
-   I386.POS_ClearScreen();
-   I386.POS_WriteNewLine("Press CTRL+C to exit");
+   I386API.I386.POS_ClearScreen();
+   I386API.I386.POS_WriteNewLine("Press CTRL+C to exit");
 
-   if (I386.GetKey(KeyCode.LeftControl) && I386.GetKeyDown(KeyCode.C)) {
+   if (I386API.I386.GetKey(KeyCode.LeftControl) && I386API.I386.GetKeyDown(KeyCode.C)) {
        return true; // exit
    }
 
