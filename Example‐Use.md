@@ -81,7 +81,7 @@ Check if the phone bill is paid. (not cut off)
 
 ### Command Arguments
 ```cs
-public static string Args { get; }
+public static string[] Args { get; }
 ```
 The arguments passed to the program when its started.
 
