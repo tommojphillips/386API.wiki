@@ -27,33 +27,48 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
 public static Command Create(string exe, Func<bool> enter, Func<bool> update)
 ```
 Creates a new command
-| Variable               | Definition                                            |
-| ---------------------- | ----------------------------------------------------- |
-| **exe**                | The exe name                                          |
-| **enter**              | The on enter function                                 |
-| **update**             | The on update function                                |
+| Variable               | Definition                                            | Required |
+| ---------------------- | ----------------------------------------------------- | -------- |
+| **exe**                | The exe name                                          | Yes      |
+| **enter**              | The on enter function                                 | No       |
+| **update**             | The on update function                                | No       |
+
+Usage:
+```cs
+Command command = Command.Create("example", command_enter, command_update);
+```
 
 ### Diskette
 ```cs
 public static Diskette Create(string exe, Vector3 defaultPosition = default, Vector3 defaultEulerAngles = default)
 ```
 Creates a new diskette
-| Variable               | Definition                                            |
-| ---------------------- | ----------------------------------------------------- |
-| **exe**                | The exe name                                          |
-| **defaultPosition**    | The default spawn position (if there is no save data) |
-| **defaultEulerAngles** | The default spawn rotation (if there is no save data) |
+| Variable               | Definition                                            | Required |
+| ---------------------- | ----------------------------------------------------- | -------- |
+| **exe**                | The exe name                                          | Yes      |
+| **defaultPosition**    | The default spawn position (if there is no save data) | No       |
+| **defaultEulerAngles** | The default spawn rotation (if there is no save data) | No       |
+
+Usage:
+```cs
+Diskette deskette = Diskette.Create("example");
+```
 
 ### Diskette texture
 ```cs
 public void SetTexture(Texture2D texture)
 ```
 Sets the diskette texture (128x128)
-| Variable               | Definition                                            |
-| ---------------------- | ----------------------------------------------------- |
-| **texture**            | The texture                                           |
+| Variable               | Definition                                            | Required |
+| ---------------------- | ----------------------------------------------------- | -------- |
+| **texture**            | The texture                                           | Yes      |
 
 See template texture: [Diskette Template Texture](https://github.com/tommojphillips/386API/blob/master/Resources/FLOPPY_BLANK.png)
+
+Usage:
+```cs
+diskette.SetTexture(texture);
+```
 
 ### I386 PC
 ```cs
@@ -94,9 +109,13 @@ The baud rate
 ### New line
 ```cs
 public static void POS_NewLine()
-
 ```
 New line to console
+
+Usage:
+```cs
+I386.POS_NewLine();
+```
 
 ### Write New Line
 ```cs
@@ -104,11 +123,21 @@ public static void POS_WriteNewLine(string text)
 ```
 Write a message to the console followed by a new line
 
+Usage:
+```cs
+I386.POS_WriteNewLine("testing123");
+```
+
 ### Write
 ```cs
 public static void POS_Write(string text)
 ```
 Write a message to the console
+
+Usage:
+```cs
+I386.POS_Write("testing123");
+```
 
 ### Clear Screen
 ```cs
@@ -116,11 +145,21 @@ public static void POS_ClearScreen()
 ```
 Clear the console screen
 
+Usage:
+```cs
+I386.POS_ClearScreen();
+```
+
 ### Get Key Pressed
 ```cs
 public static bool GetKey(KeyCode key)
 ```
 Check if key is pressed
+
+Usage:
+```cs
+I386.GetKey();
+```
 
 ### Get Key Down
 ```cs
@@ -128,11 +167,21 @@ public static bool GetKeyDown(KeyCode key)
 ```
 Check if key is down
 
+Usage:
+```cs
+I386.GetKeyDown();
+```
+
 ### Get Key Up
 ```cs
 public static bool GetKeyUp(KeyCode key)
 ```
 Check if key is up
+
+Usage:
+```cs
+I386.GetKeyUp();
+```
 
 ### Get Download Time
 ```cs
@@ -140,20 +189,44 @@ public static float GetDownloadTime(int bytes)
 ```
 Get amount of time it would take to download x bytes with current baud rate
 
+Usage:
+```cs
+string text = "testing123";
+int bytes = text.Length;
+I386.GetDownloadTime(bytes);
+```
+
 ### Get Bps
 ```cs
 public static float GetBps()
 ```
 Get Baud rate in bytes per/second
 
+Usage:
+```cs
+I386.GetBps();
+```
+
 ### Start coroutine
 ```cs
 public static Coroutine StartCoroutine(IEnumerator enumerator)
+```
+Start a coroutine
+
+Usage:
+```cs
+Coroutine coroutine = I386.StartCoroutine(enumerator);
 ```
 
 ### Stop coroutine
 ```cs
 public static void StopCoroutine(Coroutine coroutine)
+```
+Stop a coroutine.
+
+Usage:
+```cs
+I386.StopCoroutine(coroutine);
 ```
 
 ### Code example
