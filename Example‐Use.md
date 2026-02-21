@@ -16,6 +16,8 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
     * [Write](#write)
     * [Write New Line](#write-new-line)
     * [Clear Screen](#clear-screen)
+    * [Get Char](#get-char)
+    * [Get KeyCode](#get-keycode)
     * [Get Key](#get-key)
     * [Get Key Down](#get-key-down)
     * [Get Key Up](#get-key-up)
@@ -148,6 +150,28 @@ Clear the console screen
 Usage:
 ```cs
 I386.POS_ClearScreen();
+```
+
+### Get Char
+```cs
+public static char POS_GetChar()
+```
+Get char from console
+
+Usage:
+```cs
+char c = I386.POS_GetChar();
+```
+
+### Get KeyCode
+```cs
+public static KeyCode POS_GetKeyCode()
+```
+Get keycode from console
+
+Usage:
+```cs
+KeyCode code = I386.POS_GetKeyCode();
 ```
 
 ### Get Key Pressed
