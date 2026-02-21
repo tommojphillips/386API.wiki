@@ -144,7 +144,7 @@ Get amount of time it would take to download x bytes with current baud rate
 ```cs
 public static float GetBps()
 ```
-Get Baud rate in Bps
+Get Baud rate in bytes per/second
 
 ### Start coroutine
 ```cs
