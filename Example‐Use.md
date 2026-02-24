@@ -4,8 +4,12 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
 
 # 386API
 * [Command](#command)
+    * [External Command](#external-command)
+    * [Built In Command](#built-in-command)
 * [Diskette](#diskette)
     * [Diskette Texture](#diskette-texture)
+* [Bulletin Board System](#bulletin-board-system)
+    * [Add Command](#bulletin-board-system-add-command)
 * [I386 PC](#i386-pc)
     * [Modem Connection](#modem-connection)
     * [Modem Cord](#modem-cord)
@@ -17,18 +21,25 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
     * [Write New Line](#write-new-line)
     * [Clear Screen](#clear-screen)
     * [Get Char](#get-char)
+        * [Clear Char Buffer](#clear-char-buffer)
     * [Get KeyCode](#get-keycode)
+        * [Clear KeyCode Buffer](#clear-keycode-buffer)
     * [Get Key](#get-key)
     * [Get Key Down](#get-key-down)
     * [Get Key Up](#get-key-up)
 
 * [Example code](#code-example)
 
-### Command
+# Command
+```cs
+public class Command
+```
+
+### External Command
 ```cs
 public static Command Create(string exe, Func<bool> enter, Func<bool> update)
 ```
-Creates a new command
+Creates a new command. External commands need to be installed into the PC. Either via a diskette or the BBS system.
 | Variable               | Definition                                            | Required |
 | ---------------------- | ----------------------------------------------------- | -------- |
 | **exe**                | The exe name                                          | Yes      |
@@ -37,10 +48,31 @@ Creates a new command
 
 Usage:
 ```cs
-Command command = Command.Create("example", command_enter, command_update);
+Command.Create("example", command_enter, command_update);
 ```
 
-### Diskette
+### Built-in Command
+```cs
+public static Command CreateBuiltIn(string exe, Func<bool> enter, Func<bool> update)
+```
+Creates a new built in command. Built-in commands are already on the PC. (like `dir`)
+| Variable               | Definition                                            | Required |
+| ---------------------- | ----------------------------------------------------- | -------- |
+| **exe**                | The exe name                                          | Yes      |
+| **enter**              | The on enter function                                 | No       |
+| **update**             | The on update function                                | No       |
+
+Usage:
+```cs
+Command.CreateBuiltIn("example", command_enter, command_update);
+```
+
+# Diskette
+```cs
+public class Diskette
+```
+
+### Diskette create
 ```cs
 public static Diskette Create(string exe, Vector3 defaultPosition = default, Vector3 defaultEulerAngles = default)
 ```
@@ -53,7 +85,7 @@ Creates a new diskette
 
 Usage:
 ```cs
-Diskette deskette = Diskette.Create("example");
+Diskette.Create("example");
 ```
 
 ### Diskette texture
@@ -72,7 +104,27 @@ Usage:
 diskette.SetTexture(texture);
 ```
 
-### I386 PC
+# Bulletin Board System
+```cs
+public class BulletinBoardSystem
+```
+
+### Add Command
+```cs
+public static void Add(string exe, int kb = 320)
+```
+Adds a command to the BBS system
+| Variable               | Definition                                            | Required |
+| ---------------------- | ----------------------------------------------------- | -------- |
+| **exe**                | The exe name                                          | Yes      |
+| **kb**                 | The exe size in kb                                    | No       |
+
+Usage:
+```cs
+BulletinBoardSystem.Add("example", 5);
+```
+
+# I386 PC
 ```cs
 public class I386
 ```
@@ -167,6 +219,16 @@ Usage:
 ```cs
 char c = I386.POS_GetChar();
 ```
+### Clear char buffer
+```cs
+public static void POS_ClearCharBuffer()
+```
+Clears the char buffer
+
+Usage:
+```cs
+I386.POS_ClearCharBuffer();
+```
 
 ### Get KeyCode
 ```cs
@@ -179,6 +241,17 @@ if no keycode is entered, returns KeyCode.None
 Usage:
 ```cs
 KeyCode code = I386.POS_GetKeyCode();
+```
+
+### Clear KeyCode buffer
+```cs
+public static void POS_ClearKeyBuffer()
+```
+Clears the keycode buffer
+
+Usage:
+```cs
+I386.POS_ClearKeyBuffer();
 ```
 
 ### Get Key Pressed
