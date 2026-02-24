@@ -6,6 +6,7 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
 * [Command](#command)
     * [External command](#external-command)
     * [Built-in command](#built-in-command)
+    * [Arguments](#command-arguments)
 * [Diskette](#diskette)
     * [Diskette texture](#diskette-texture)
 * [Bulletin board system (BBS)](#bulletin-board-system)
