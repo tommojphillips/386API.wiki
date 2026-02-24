@@ -42,7 +42,7 @@ Accessing below functions are through static instance of Command class
 ```cs
 public static Command Create(string exe, Func<bool> enter, Func<bool> update)
 ```
-Creates a new command. External commands need to be installed into the PC. Either via a diskette or the BBS system.
+Creates a new command. External commands need to be installed into the PC (or run straight from the diskette). Either via a diskette or the BBS system.
 | Variable               | Definition                                            | Required |
 | ---------------------- | ----------------------------------------------------- | -------- |
 | **exe**                | The exe name                                          | Yes      |
@@ -59,6 +59,7 @@ Command.Create("example", command_enter, command_update);
 public static Command CreateBuiltIn(string exe, Func<bool> enter, Func<bool> update)
 ```
 Creates a new built in command. Built-in commands are already on the PC. (like `dir`)
+NOTE: built-in commands currently do not show up in the directory listings.
 | Variable               | Definition                                            | Required |
 | ---------------------- | ----------------------------------------------------- | -------- |
 | **exe**                | The exe name                                          | Yes      |
