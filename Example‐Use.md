@@ -10,7 +10,7 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
 * [Diskette](#diskette)
     * [Diskette texture](#diskette-texture)
 * [Bulletin board system (BBS)](#bulletin-board-system)
-    * [BBS Add command](#bulletin-board-system-add-command)
+    * [BBS Add command](#add-command)
 * [I386 PC](#i386-pc)
     * [Modem connection](#modem-connection)
     * [Modem cord](#modem-cord)
@@ -36,6 +36,7 @@ This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/
 ```cs
 public class Command
 ```
+Accessing below functions are through static instance of Command class
 
 ### External Command
 ```cs
@@ -73,6 +74,7 @@ Command.CreateBuiltIn("example", command_enter, command_update);
 ```cs
 public class Diskette
 ```
+Accessing below functions are through static instance of Diskette class
 
 ### Diskette create
 ```cs
@@ -110,6 +112,7 @@ diskette.SetTexture(texture);
 ```cs
 public class BulletinBoardSystem
 ```
+Accessing below functions are through static instance of BulletinBoardSystem class
 
 ### Add Command
 ```cs
