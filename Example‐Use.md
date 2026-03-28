@@ -1,13 +1,14 @@
 Welcome to the 386API wiki!
 
-This is documentantion for [386 API](https://www.nexusmods.com/mywintercar/mods/1805)
+This is documentation for [386 API](https://www.nexusmods.com/mywintercar/mods/1805)
 
 # 386API
 * [Command](#command)
-    * [External command](#external-command)
-    * [Built-in command](#built-in-command)
+    * [Add External command](#external-command)
+    * [Add Built-in command](#built-in-command)
     * [Arguments](#command-arguments)
 * [Diskette](#diskette)
+    * [Create Diskette ](##diskette-create)
     * [Diskette texture](#diskette-texture)
 * [Bulletin board system (BBS)](#bulletin-board-system)
     * [BBS Add command](#add-command)
